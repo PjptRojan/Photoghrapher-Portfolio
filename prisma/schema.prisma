@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Photo {
+  id         String   @id @default(cuid())
+  driveId    String   @unique
+  name       String
+  url        String?
+  thumbnailUrl String?
+  category   String   // "weddings" | "portraits" | "fashion"
+  isFeatured Boolean  @default(false)
+  isHidden   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model Inquiry {
+  id        String    @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  eventType String
+  eventDate DateTime?
+  message   String
+  status    String    @default("pending") // pending | read | confirmed
+  createdAt DateTime  @default(now())
+}
+
+model SiteSettings {
+  id               String  @id @default(cuid())
+  photographerName String
+  tagline          String
+  bio              String  @db.Text
+  instagramUrl     String?
+  facebookUrl      String?
+  pinterestUrl     String?
+  stats            String? @db.Text // JSON string for stats/counters
+  maintenanceMode  Boolean @default(false)
+}
